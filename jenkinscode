@@ -1,0 +1,53 @@
+```groovy
+pipeline {
+    agent any
+
+    tools {
+        maven 'maven'
+        jdk 'java'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'master',
+                    url: 'git@github.com:codefeeding99/Testing-and-Builing-using-pipe-line.git',
+                    credentialsId: 'pipeline key'
+            }
+        }
+
+        stage('Build & Test') {
+            steps {
+                sh 'mvn clean install'
+            }
+        }
+
+        stage('Deploy (Optional)') {
+            steps {
+                echo "🚀 Deployment stage (add steps if needed)"
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "✅ Pipeline completed successfully!"
+        }
+        failure {
+            echo "❌ Build failed. Check logs above."
+        }
+    }
+}
+```
+
+echo "# jenkins" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/ThanmayaSilampur/jenkins.git
+git push -u origin mainech
+
+git add Jenkinsfile
+git commit -m "Add Jenkins pipeline"
+git push
